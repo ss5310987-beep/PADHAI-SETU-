@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111D3A">
+<title>PadhaiSetu</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20role%3D%22img%22%20aria-label%3D%22PadhaiSetu%20logo%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201024%201024%22%3E%3Crect%20width%3D%221024%22%20height%3D%221024%22%20fill%3D%22%23111D3A%22/%3E%3Cg%20transform%3D%22translate%28512%20512%29%20scale%281.05%29%20translate%28-512%20-535%29%22%3E%0A%20%3Cpath%20d%3D%22M196%20560%20C%20250%20190%2C%20774%20190%2C%20828%20560%22%20fill%3D%22none%22%20stroke%3D%22%23F5C66A%22%20stroke-width%3D%2242%22%20stroke-linecap%3D%22round%22/%3E%0A%20%3Cg%20stroke%3D%22%23F5C66A%22%20stroke-width%3D%2220%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M300%20372%20V520%22/%3E%3Cpath%20d%3D%22M724%20372%20V520%22/%3E%3C/g%3E%0A%20%3Cpath%20d%3D%22M512%20245%20L578%20375%20L538%20520%20H486%20L446%20375%20Z%22%20fill%3D%22%2316A58A%22/%3E%0A%20%3Cpath%20d%3D%22M512%20262%20V382%22%20stroke%3D%22%23111D3A%22%20stroke-width%3D%2212%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%22512%22%20cy%3D%22400%22%20r%3D%2222%22%20fill%3D%22%23111D3A%22/%3E%0A%20%3Cpath%20d%3D%22M496%20598%20C%20410%20522%2C%20290%20520%2C%20182%20560%20V%20748%20C%20290%20712%2C%20410%20718%2C%20496%20790%20Z%22%20fill%3D%22%23FFFFFF%22/%3E%0A%20%3Cpath%20d%3D%22M528%20598%20C%20614%20522%2C%20734%20520%2C%20842%20560%20V%20748%20C%20734%20712%2C%20614%20718%2C%20528%20790%20Z%22%20fill%3D%22%23FFFFFF%22/%3E%0A%20%3Cpath%20d%3D%22M168%20790%20C%20300%20750%2C%20420%20762%2C%20512%20828%20C%20604%20762%2C%20724%20750%2C%20856%20790%22%20fill%3D%22none%22%20stroke%3D%22%23315CA8%22%20stroke-width%3D%2230%22%20stroke-linecap%3D%22round%22/%3E%3C/g%3E%3C/svg%3E">
+<style>
+:root{--bg:#F7F8FC;--card:#fff;--text:#111D3A;--muted:#5B6478;--line:#E2E6F0;--pri:#111D3A;--on:#fff;--link:#315CA8;--bad:#B42318;--teal:#16A58A;--gold:#F5C66A}
+:root[data-theme=dark]{--bg:#101827;--card:#1A2439;--text:#EEF1F8;--muted:#A3ADC2;--line:#2B3753;--pri:#F5C66A;--on:#111D3A;--link:#8FB2F0;--bad:#FF8A80}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif}
+a{color:var(--link);text-decoration:none}
+header{position:sticky;top:0;z-index:5;background:#111D3A;color:#fff;border-bottom:3px solid var(--gold)}
+header div,main,nav div{max-width:760px;margin:auto}
+header div{display:flex;align-items:center;gap:10px;padding:10px 16px}
+header svg{width:36px;height:36px;border-radius:9px}
+header b{flex:1;letter-spacing:1px}
+header a{color:#fff;font-size:20px;padding:2px 6px}
+main{padding:16px 16px 96px;display:flex;flex-direction:column;gap:12px}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);z-index:5}
+nav div{display:flex}
+nav a{flex:1;text-align:center;padding:8px 0;font-size:12px;color:var(--muted)}
+nav a span{display:block;font-size:20px}
+nav a.on{color:var(--pri);font-weight:700;box-shadow:inset 0 3px var(--gold)}
+h1{font-size:22px;margin:4px 0}h2{font-size:17px;margin:8px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;display:block;color:var(--text)}
+.item{display:flex;gap:12px;align-items:center}
+.item>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.badge{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:#315CA8;color:#fff;flex:none}
+.muted{color:var(--muted);font-size:13px}
+.hero{background:#111D3A;color:#fff;border-radius:20px;padding:20px;border-bottom:4px solid var(--gold)}
+.hero p{margin:0;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid .card{text-align:center;padding:10px}
+.num{font-size:24px;font-weight:800;color:var(--link);display:block}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,.btn{font:inherit;font-weight:600;cursor:pointer;border-radius:12px;border:1.5px solid var(--pri);background:var(--pri);color:var(--on);padding:9px 14px;display:inline-block}
+.ghost{background:transparent;color:var(--pri)}
+.danger{background:transparent;color:var(--bad);border-color:var(--bad)}
+label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:13px}
+input,select,textarea{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px;width:100%;min-width:0}
+input[type=checkbox]{width:22px;height:22px;flex:none}
+input[type=color]{height:42px;padding:3px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.bar{height:9px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.tag{font-size:11px;font-weight:700;border:1px solid var(--line);border-radius:20px;padding:1px 8px}
+.late{color:var(--bad)}
+.done .t{text-decoration:line-through;color:var(--muted)}
+.tools{display:flex;flex-wrap:wrap;gap:6px}
+.tools button{padding:5px 10px;background:var(--card);color:var(--text);border-color:var(--line)}
+#editor{min-height:260px;outline-color:var(--link);overflow-wrap:anywhere}
+#editor img{max-width:100%;border-radius:8px}
+#editor ul.check{list-style:none;padding-left:4px}
+#editor ul.check li{cursor:text}
+#editor ul.check li::before{content:"☐";display:inline-block;width:28px;cursor:pointer;font-size:18px}
+#editor ul.check li[data-done="1"]::before{content:"☑";color:var(--teal)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal button{padding:6px 0;min-height:48px;background:var(--card);color:var(--text);border-color:var(--line)}
+.cal button.sel{border:2px solid var(--link)}
+.cal button.today{background:var(--gold);color:#111D3A}
+.cal small{display:block;height:12px;line-height:10px;color:var(--teal);font-size:18px}
+.empty{text-align:center;color:var(--muted);padding:24px}
+#splash{position:fixed;inset:0;z-index:20;background:#111D3A;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .4s}
+#splash svg{width:150px;height:150px}
+#splash h1{letter-spacing:4px;font-size:30px;margin:8px 0 0}
+#splash p{margin:4px}.gold{color:var(--gold)}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--text);max-width:340px}
+dialog::backdrop{background:#0008}
+#toast{position:fixed;left:16px;right:16px;bottom:76px;max-width:500px;margin:auto;background:#111D3A;color:#fff;border:1px solid var(--gold);border-radius:12px;padding:12px;z-index:15}
+[hidden]{display:none!important}
+@media print{header,nav,.noprint,#toast{display:none!important}body{background:#fff;color:#000}.card{border:0}}
+</style>
+</head>
+<body>
+<div id="splash"><svg role="img" aria-label="PadhaiSetu logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111D3A"/><g transform="translate(512 512) scale(1.05) translate(-512 -535)">
+ <path d="M196 560 C 250 190, 774 190, 828 560" fill="none" stroke="#F5C66A" stroke-width="42" stroke-linecap="round"/>
+ <g stroke="#F5C66A" stroke-width="20" stroke-linecap="round"><path d="M300 372 V520"/><path d="M724 372 V520"/></g>
+ <path d="M512 245 L578 375 L538 520 H486 L446 375 Z" fill="#16A58A"/>
+ <path d="M512 262 V382" stroke="#111D3A" stroke-width="12" stroke-linecap="round"/><circle cx="512" cy="400" r="22" fill="#111D3A"/>
+ <path d="M496 598 C 410 522, 290 520, 182 560 V 748 C 290 712, 410 718, 496 790 Z" fill="#FFFFFF"/>
+ <path d="M528 598 C 614 522, 734 520, 842 560 V 748 C 734 712, 614 718, 528 790 Z" fill="#FFFFFF"/>
+ <path d="M168 790 C 300 750, 420 762, 512 828 C 604 762, 724 750, 856 790" fill="none" stroke="#315CA8" stroke-width="30" stroke-linecap="round"/></g></svg><h1>PADHAISETU</h1><p class="gold">पढ़ाई का स्मार्ट साथी</p><p>Your Complete Learning Companion</p><p class="gold" style="margin-top:20px">Learn • Organize • Achieve</p><p style="margin-top:40px;font-size:13px">Created by Sandeep Sharma</p></div>
+<header><div><svg role="img" aria-label="PadhaiSetu logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#111D3A"/><g transform="translate(512 512) scale(1.05) translate(-512 -535)">
+ <path d="M196 560 C 250 190, 774 190, 828 560" fill="none" stroke="#F5C66A" stroke-width="42" stroke-linecap="round"/>
+ <g stroke="#F5C66A" stroke-width="20" stroke-linecap="round"><path d="M300 372 V520"/><path d="M724 372 V520"/></g>
+ <path d="M512 245 L578 375 L538 520 H486 L446 375 Z" fill="#16A58A"/>
+ <path d="M512 262 V382" stroke="#111D3A" stroke-width="12" stroke-linecap="round"/><circle cx="512" cy="400" r="22" fill="#111D3A"/>
+ <path d="M496 598 C 410 522, 290 520, 182 560 V 748 C 290 712, 410 718, 496 790 Z" fill="#FFFFFF"/>
+ <path d="M528 598 C 614 522, 734 520, 842 560 V 748 C 734 712, 614 718, 528 790 Z" fill="#FFFFFF"/>
+ <path d="M168 790 C 300 750, 420 762, 512 828 C 604 762, 724 750, 856 790" fill="none" stroke="#315CA8" stroke-width="30" stroke-linecap="round"/></g></svg><b>PADHAISETU</b><a href="#/search" aria-label="Search">🔍</a><a href="#/calendar" aria-label="Calendar">📅</a></div></header>
+<main id="app"></main>
+<nav><div><a href="#/home"><span>🏠</span>Home</a><a href="#/classes"><span>🎓</span>Classes</a><a href="#/notes"><span>📝</span>Notes</a><a href="#/todo"><span>✅</span>To-Do</a><a href="#/profile"><span>👤</span>Profile</a></div></nav>
+<dialog id="ask"><form method="dialog"><p id="askText"></p><div class="row"><button class="ghost" value="no">Keep</button><button class="danger" value="yes">Yes, continue</button></div></form></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const today=()=>iso(new Date());
+const nice=d=>d?new Date(d.length===10?d+"T00:00":d).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}):"";
+const BOARDS=["","CBSE","ICSE","JKBOSE","Other State Board","Other"];
+const STREAMS=["","Science Medical","Science Non-Medical","Commerce","Arts/Humanities"];
+const SUBJECTS=["Mathematics","Science","Physics","Chemistry","Biology","English","Hindi","Social Science","History","Geography","Political Science","Economics","Accountancy","Business Studies","Computer Science","Sanskrit","Urdu"];
+const ICONS=["📘","📐","🧪","🧬","🌍","🔤","🏛️","💰","💼","💻","🎨","🎵"];
+const STATUS={not_started:"Not Started",in_progress:"In Progress",completed:"Completed"};
+const CATS=["Study","College Work","School Work","Practical","Assignment","Examination","Personal"];
+const PRIOS=["Low","Medium","High"];
+
+/* ---------- data and storage ---------- */
+const fresh=()=>({theme:"light",profile:{name:"Sandeep",email:"",institution:"",course:"",klass:"",semester:"",year:""},
+ classes:[6,7,8,9,10,11,12].map(n=>({id:"class"+n,name:"Class "+n,level:"school",board:"",stream:"",course:"",semester:"",session:"",desc:""})),
+ subjects:[],notes:[],tasks:[]});
+let S=fresh(), db=null, loaded=false;
+const channel="BroadcastChannel" in window?new BroadcastChannel("padhaisetu"):null;
+const req=r=>new Promise((ok,no)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+async function openStore(){
+ try{const r=indexedDB.open("padhaisetu",1);r.onupgradeneeded=()=>r.result.createObjectStore("app");db=await req(r);await load()}
+ catch(e){db=null;console.warn(e);toast("This browser is not allowing storage. Your work will be lost when you close the page. Open the file in Chrome or Edge.",9000)}
+}
+async function load(){const saved=await req(db.transaction("app").objectStore("app").get("state"));if(saved)S=clean(saved)}
+function save(){
+ if(!db)return;
+ try{const t=db.transaction("app","readwrite");t.objectStore("app").put(S,"state");
+  t.oncomplete=()=>channel?.postMessage("saved");
+  t.onabort=t.onerror=()=>toast("Could not save. Storage may be full. Download a backup now.",8000)}
+ catch(e){console.error(e);toast("Could not save. Download a backup now.",8000)}
+}
+if(channel)channel.onmessage=async()=>{if(db){await load();if(!/^#\/note\//.test(location.hash))render()}};
+
+/* Only keep safe formatting in note content (important for imported files). */
+function safeHTML(html){
+ const src=new DOMParser().parseFromString(String(html||""),"text/html").body;
+ const ok=["P","DIV","BR","H1","H2","H3","B","STRONG","I","EM","U","UL","OL","LI","IMG"];
+ const walk=(from,to)=>{for(const n of from.childNodes){
+  if(n.nodeType===3){to.append(n.textContent);continue}
+  if(n.nodeType!==1||["SCRIPT","STYLE","IFRAME","TEMPLATE"].includes(n.tagName))continue;
+  if(!ok.includes(n.tagName)){walk(n,to);continue}
+  const el=document.createElement(n.tagName);
+  if(n.tagName==="IMG"){const s=n.getAttribute("src")||"";if(!/^data:image\/(png|jpeg|gif|webp);base64,/.test(s))continue;el.src=s;el.alt="Note image"}
+  if(n.tagName==="UL"&&n.classList.contains("check"))el.className="check";
+  if(n.tagName==="LI"&&n.dataset.done)el.dataset.done=n.dataset.done==="1"?"1":"0";
+  walk(n,el);to.append(el)}};
+ const out=document.createElement("div");walk(src,out);return out.innerHTML;
+}
+const textOf=h=>new DOMParser().parseFromString(h.replace(/<\/(p|div|li|h\d)>|<br>/g," "),"text/html").body.textContent;
+
+/* Checks saved or restored data so a damaged or unsafe file cannot break the app. */
+function clean(d){
+ if(!d||!Array.isArray(d.classes)||!Array.isArray(d.subjects)||!Array.isArray(d.notes)||!Array.isArray(d.tasks))throw new Error("Not a PadhaiSetu backup");
+ const base=fresh(), str=v=>typeof v==="string"?v:"", id=v=>/^[\w-]+$/.test(v)?v:uid(), pick=(v,list)=>list.includes(v)?v:list[0];
+ const fields=(o,keys)=>Object.fromEntries(keys.map(k=>[k,str(o?.[k])]));
+ const classes=d.classes.map(c=>({id:id(c.id),level:pick(c.level,["school","college"]),...fields(c,["name","board","stream","course","semester","session","desc"])}));
+ const subjects=d.subjects.filter(s=>classes.some(c=>c.id===s.classId)).map(s=>({id:id(s.id),classId:s.classId,...fields(s,["name","desc"]),icon:pick(s.icon,ICONS),colour:/^#[0-9a-f]{6}$/i.test(s.colour)?s.colour:"#315CA8"}));
+ const notes=d.notes.filter(n=>subjects.some(s=>s.id===n.subjectId)).map(n=>({id:id(n.id),subjectId:n.subjectId,...fields(n,["title","unit","chapter","created","updated"]),html:safeHTML(n.html),status:pick(n.status,Object.keys(STATUS)),pin:!!n.pin,fav:!!n.fav,
+  files:(Array.isArray(n.files)?n.files:[]).filter(f=>/^data:(application\/pdf|image\/(png|jpeg|gif|webp));base64,/.test(f?.data)).map(f=>({id:id(f.id),name:str(f.name),data:f.data}))}));
+ const tasks=d.tasks.map(t=>({id:id(t.id),...fields(t,["title","desc"]),category:pick(t.category,CATS),priority:pick(t.priority,PRIOS),due:/^\d{4}-\d\d-\d\d$/.test(t.due)?t.due:"",remind:/^\d{4}-\d\d-\d\dT\d\d:\d\d$/.test(t.remind)?t.remind:"",reminded:!!t.reminded,done:!!t.done}));
+ return {theme:pick(d.theme,["light","dark"]),profile:{...base.profile,...fields(d.profile,Object.keys(base.profile))},classes,subjects,notes,tasks};
+}
+
+/* ---------- helpers ---------- */
+const find=(list,id)=>S[list].find(x=>x.id===id);
+const classOf=n=>find("classes",find("subjects",n.subjectId).classId);
+const notesOfClass=c=>S.notes.filter(n=>classOf(n).id===c);
+const pct=notes=>notes.length?Math.round(100*notes.filter(n=>n.status==="completed").length/notes.length):0;
+const bar=(label,notes)=>`<div><div class="row" style="justify-content:space-between"><span>${esc(label)}</span><span class="muted">${notes.filter(n=>n.status==="completed").length}/${notes.length} • ${pct(notes)}%</span></div><div class="bar"><i style="width:${pct(notes)}%"></i></div></div>`;
+const empty=t=>`<div class="empty">📭<br>${t}</div>`;
+const item=(href,icon,title,sub,colour="")=>`<a class="card item" href="${href}"><span class="badge" ${colour?`style="background:${colour}"`:""}>${icon}</span><div><b>${esc(title)}</b><div class="muted">${esc(sub)}</div></div><span>›</span></a>`;
+const noteItem=n=>item("#/note/"+n.id,n.pin?"📌":n.fav?"⭐":"📝",n.title||"Untitled note",`${classOf(n).name} › ${find("subjects",n.subjectId).name} • ${STATUS[n.status]} • ${nice(n.updated)}`);
+const sorted=list=>[...list].sort((a,b)=>b.pin-a.pin||b.updated.localeCompare(a.updated));
+const classSub=c=>[c.course,c.semester&&"Semester/Year "+c.semester,c.board,c.stream,c.session,S.subjects.filter(s=>s.classId===c.id).length+" subject(s)"].filter(Boolean).join(" • ");
+const opts=(list,sel,label=x=>x||"Not selected")=>list.map(v=>`<option value="${esc(v)}" ${v===sel?"selected":""}>${esc(label(v))}</option>`).join("");
+const field=(name,label,value="",extra="")=>`<label>${label}<input name="${name}" value="${esc(value)}" ${extra}></label>`;
+const select=(name,label,list,sel,fn)=>`<label>${label}<select name="${name}">${opts(list,sel,fn)}</select></label>`;
+function toast(msg,ms=3500){const t=$("#toast");t.textContent=msg;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,ms)}
+function ask(text){return new Promise(ok=>{const d=$("#ask");$("#askText").textContent=text;d.returnValue="no";d.onclose=()=>ok(d.returnValue==="yes");d.showModal()})}
+function download(name,content,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+const taskRow=t=>`<div class="card item ${t.done?"done":""}"><input type="checkbox" data-act="toggle" data-id="${t.id}" ${t.done?"checked":""} aria-label="Completed"><div><b class="t">${esc(t.title)}</b> <span class="tag">${t.priority}</span><div class="muted ${!t.done&&t.due&&t.due<today()?"late":""}">${esc(t.category)}${t.due?" • Due "+nice(t.due):""}${t.desc?"<br>"+esc(t.desc):""}</div></div><a href="#/task/${t.id}">Edit</a></div>`;
+
+/* ---------- screens ---------- */
+let filter="All", query="", month=new Date(), day=today();
+const views={
+home(){
+ const pending=S.tasks.filter(t=>!t.done), done=S.notes.filter(n=>n.status==="completed").length;
+ const tiles=[["Classes",S.classes.length],["Subjects",S.subjects.length],["Notes",S.notes.length],["Completed notes",done],["Pending tasks",pending.length],["Overall progress",pct(S.notes)+"%"]];
+ const soon=pending.filter(t=>t.due).sort((a,b)=>a.due.localeCompare(b.due)).slice(0,5);
+ return `<div class="hero"><h1>Hello, ${esc(S.profile.name||"Student")}!</h1><p>Your Complete Learning Companion.</p></div>
+ <div class="grid">${tiles.map(([l,v])=>`<div class="card"><span class="num">${v}</span><span class="muted">${l}</span></div>`).join("")}</div>
+ <h2>Quick access</h2><div class="row"><a class="btn" href="#/addnote">＋ Add Note</a>${[["classes","My Classes"],["notes","My Notes"],["todo","To-Do List"],["tracker","Study Tracker"],["calendar","Calendar"]].map(([h,l])=>`<a class="btn ghost" href="#/${h}">${l}</a>`).join("")}</div>
+ <h2>Upcoming deadlines</h2>${soon.map(taskRow).join("")||empty("No deadlines yet.")}
+ <h2>Recent notes</h2>${[...S.notes].sort((a,b)=>b.updated.localeCompare(a.updated)).slice(0,5).map(noteItem).join("")||empty("Add your first note.")}`},
+
+classes(){
+ return `<h1>My Classes</h1><a class="btn" href="#/classform">＋ Add class or course</a>`+["school","college"].map(l=>`<h2>${l==="school"?"School":"College"}</h2>`+(S.classes.filter(c=>c.level===l).map(c=>item("#/class/"+c.id,l==="school"?"🏫":"🎓",c.name,classSub(c))).join("")||empty("Nothing added yet."))).join("")},
+
+classform(id){
+ const c=id?find("classes",id):{level:"school"}; if(!c)return null;
+ return `<h1>${id?"Edit":"Add"} class</h1><form class="card two" data-form="class" data-id="${id||""}">
+ ${select("level","Education level",["school","college"],c.level,v=>v==="school"?"School":"College")}
+ ${field("name","Name (e.g. Class 10 or B.Sc. Sem 5)",c.name,"required maxlength=60")}
+ ${select("board","Board (school)",BOARDS,c.board)}
+ ${field("stream","Stream (Class 11–12)",c.stream,"list=streams maxlength=60")}<datalist id="streams">${opts(STREAMS.slice(1),"")}</datalist>
+ ${field("course","Course (college)",c.course,"list=courses maxlength=60")}<datalist id="courses">${opts(["B.A.","B.Sc.","B.Com.","BCA","BBA"],"")}</datalist>
+ ${field("semester","Semester / Year (college)",c.semester,"type=number min=1 max=20")}
+ ${field("session","Academic session",c.session,"placeholder=2026-27 maxlength=20")}
+ ${field("desc","Description",c.desc,"maxlength=300")}
+ <button>Save</button></form>`},
+
+class(id){
+ const c=find("classes",id); if(!c)return null;
+ return `<h1>${esc(c.name)}</h1><div class="muted">${esc(classSub(c))}</div>${c.desc?`<p>${esc(c.desc)}</p>`:""}
+ <div class="row"><a class="btn" href="#/subjectform/${id}">＋ Add subject</a><a class="btn ghost" href="#/classform/${id}">Edit class</a><button class="danger" data-act="delClass" data-id="${id}">Delete class</button></div>
+ ${S.subjects.filter(s=>s.classId===id).map(s=>item("#/subject/"+s.id,s.icon,s.name,S.notes.filter(n=>n.subjectId===s.id).length+" note(s)",s.colour)).join("")||empty("Add only the subjects you study.")}`},
+
+subjectform(classId,id){
+ const s=id?find("subjects",id):{icon:ICONS[0],colour:"#315CA8"}; if(!s||!find("classes",classId))return null;
+ return `<h1>${id?"Edit":"Add"} subject</h1><form class="card two" data-form="subject" data-class="${classId}" data-id="${id||""}">
+ ${field("name","Subject name",s.name,"required list=subs maxlength=60")}<datalist id="subs">${opts(SUBJECTS,"")}</datalist>
+ ${select("icon","Icon",ICONS,s.icon)}${field("colour","Colour",s.colour,"type=color")}
+ ${field("desc","Description",s.desc,"maxlength=300")}<button>Save</button></form>`},
+
+subject(id){
+ const s=find("subjects",id); if(!s)return null;
+ const notes=sorted(S.notes.filter(n=>n.subjectId===id)), units=[...new Set(notes.map(n=>n.unit))].sort();
+ return `<div class="card" style="border-left:6px solid ${s.colour}"><h1>${s.icon} ${esc(s.name)}</h1><a href="#/class/${s.classId}">${esc(find("classes",s.classId).name)}</a><p>${esc(s.desc)}</p>${bar("Progress",notes)}</div>
+ <div class="row"><button data-act="newNote" data-id="${id}">＋ Add note</button><a class="btn ghost" href="#/subjectform/${s.classId}/${id}">Edit subject</a><button class="danger" data-act="delSubject" data-id="${id}">Delete subject</button></div>
+ ${units.map(u=>`<h2>${esc(u||"No unit")}</h2>`+notes.filter(n=>n.unit===u).sort((a,b)=>b.pin-a.pin||a.chapter.localeCompare(b.chapter)).map(noteItem).join("")).join("")||empty("No notes in this subject yet.")}`},
+
+addnote(){
+ return `<h1>Add note</h1>`+(S.subjects.length?`<form class="card two" data-form="addnote">${select("subject","Choose subject",S.subjects.map(s=>s.id),S.subjects[0].id,v=>{const s=find("subjects",v);return find("classes",s.classId).name+" › "+s.name})}<button>Create note</button></form>`:empty("First add a subject inside a class.")+`<a class="btn" href="#/classes">Go to classes</a>`)},
+
+notes(){
+ return `<h1>My Notes</h1><div class="row"><a class="btn" href="#/addnote">＋ Add note</a><label class="btn ghost">Import .txt / .html<input type="file" id="importNote" accept=".txt,.md,.html,.htm" hidden></label></div>
+ <div class="row">${["All","Pinned","Favourite"].map(f=>`<button class="${filter===f?"":"ghost"}" data-act="filter" data-id="${f}">${f}</button>`).join("")}</div>
+ <div class="muted">Imported files go into the subject you pick on the next screen.</div>
+ ${sorted(S.notes.filter(n=>filter==="Pinned"?n.pin:filter==="Favourite"?n.fav:true)).map(noteItem).join("")||empty("No notes to show.")}`},
+
+note(id){
+ const n=find("notes",id); if(!n)return null;
+ const tool=(cmd,label,arg="")=>`<button type="button" data-act="fmt" data-cmd="${cmd}" data-arg="${arg}">${label}</button>`;
+ return `<a class="noprint" href="#/subject/${n.subjectId}">‹ ${esc(classOf(n).name)} › ${esc(find("subjects",n.subjectId).name)}</a>
+ <input id="title" data-note="title" value="${esc(n.title)}" placeholder="Note title" aria-label="Title" maxlength="150">
+ <div class="two noprint"><label>Unit<input data-note="unit" value="${esc(n.unit)}"></label><label>Chapter<input data-note="chapter" value="${esc(n.chapter)}"></label>
+ <label>Status<select data-note="status">${opts(Object.keys(STATUS),n.status,v=>STATUS[v])}</select></label></div>
+ <div class="tools noprint">${tool("formatBlock","Heading","h2")}${tool("formatBlock","Paragraph","p")}${tool("bold","<b>B</b>")}${tool("italic","<i>I</i>")}${tool("insertUnorderedList","• List")}${tool("insertOrderedList","1. List")}${tool("check","☑ Checklist")}<label class="btn ghost">🖼 Image<input type="file" id="image" accept="image/png,image/jpeg,image/webp,image/gif" hidden></label></div>
+ <div id="editor" class="card" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Note content">${safeHTML(n.html)}</div>
+ <div class="muted">Saved automatically. Created ${nice(n.created)} • Updated ${nice(n.updated)}</div>
+ <h2 class="noprint">Attachments</h2>${n.files.map(f=>`<div class="card item noprint"><div>📎 ${esc(f.name)}</div><a href="${f.data}" download="${esc(f.name)}">Download</a><button class="danger" data-act="delFile" data-id="${f.id}">Remove</button></div>`).join("")}
+ <div class="row noprint"><label class="btn ghost">📎 Attach PDF / image<input type="file" id="attach" accept="application/pdf,image/png,image/jpeg,image/webp,image/gif" hidden></label>
+ <button class="ghost" data-act="pin">${n.pin?"Unpin":"📌 Pin"}</button><button class="ghost" data-act="fav">${n.fav?"Remove favourite":"⭐ Favourite"}</button>
+ <button class="ghost" data-act="export">Export HTML</button><button class="ghost" data-act="print">Print / Save PDF</button><button class="danger" data-act="delNote">Delete note</button></div>`},
+
+todo(){
+ const t0=today(), tests={All:()=>true,Today:t=>!t.done&&t.due===t0,Upcoming:t=>!t.done&&t.due>t0,Overdue:t=>!t.done&&t.due&&t.due<t0,Completed:t=>t.done};
+ const f=tests[filter]?filter:"All";
+ return `<h1>To-Do List</h1><a class="btn" href="#/task">＋ Add task</a><div class="row">${Object.keys(tests).map(k=>`<button class="${f===k?"":"ghost"}" data-act="filter" data-id="${k}">${k}</button>`).join("")}</div>
+ ${S.tasks.filter(tests[f]).sort((a,b)=>a.done-b.done||(a.due||"9").localeCompare(b.due||"9")).map(taskRow).join("")||empty("No tasks here.")}`},
+
+task(id,date){
+ const isNew=!id||id==="new", t=isNew?{category:"Study",priority:"Medium",due:date||""}:find("tasks",id); if(!t)return null;
+ return `<h1>${isNew?"Add":"Edit"} task</h1><form class="card two" data-form="task" data-id="${isNew?"":id}">
+ ${field("title","Title",t.title,"required maxlength=150")}${field("desc","Description",t.desc,"maxlength=500")}
+ ${select("category","Category",CATS,t.category)}${select("priority","Priority",PRIOS,t.priority)}
+ ${field("due","Deadline",t.due,"type=date")}${field("remind","Reminder (works while this page is open)",t.remind,"type=datetime-local")}
+ <button>Save</button>${isNew?"":`<button type="button" class="danger" data-act="delTask" data-id="${id}">Delete task</button>`}</form>`},
+
+tracker(){
+ if(!S.notes.length)return `<h1>Study Tracker</h1>`+empty("Progress appears after you add notes.");
+ const count=k=>S.notes.filter(n=>n.status===k).length;
+ const groups=(notes,key)=>[...new Set(notes.map(n=>n[key]).filter(Boolean))].map(v=>bar((key==="unit"?"Unit: ":"Chapter: ")+v,notes.filter(n=>n[key]===v))).join("");
+ return `<h1>Study Tracker</h1><div class="grid"><div class="card"><span class="num">${S.notes.length}</span>Total notes</div><div class="card"><span class="num">${count("completed")}</span>Completed</div><div class="card"><span class="num">${S.notes.length-count("completed")}</span>Pending</div></div>
+ <div class="card">${Object.keys(STATUS).map(k=>`<div>${STATUS[k]}: ${count(k)}<div class="bar"><i style="width:${100*count(k)/S.notes.length}%"></i></div></div>`).join("")}</div>
+ ${S.classes.filter(c=>notesOfClass(c.id).length).map(c=>`<div class="card"><h2>${bar(c.name,notesOfClass(c.id))}</h2>${S.subjects.filter(s=>s.classId===c.id).map(s=>{const ns=S.notes.filter(n=>n.subjectId===s.id);return ns.length?`<p>${bar(s.icon+" "+s.name,ns)}</p><div style="padding-left:18px">${groups(ns,"unit")}${groups(ns,"chapter")}</div>`:""}).join("")}</div>`).join("")}`},
+
+calendar(){
+ const y=month.getFullYear(), m=month.getMonth(), first=new Date(y,m,1).getDay(), last=new Date(y,m+1,0).getDate();
+ const on=d=>S.tasks.filter(t=>t.due===d||t.remind.startsWith(d));
+ let cells="<span></span>".repeat(first);
+ for(let i=1;i<=last;i++){const d=iso(new Date(y,m,i));cells+=`<button data-act="day" data-id="${d}" aria-label="${nice(d)}, ${on(d).length} tasks" class="${d===day?"sel":""} ${d===today()?"today":""}">${i}<small>${on(d).length?"•":""}</small></button>`}
+ return `<h1>Calendar</h1><div class="row" style="justify-content:space-between"><button class="ghost" data-act="month" data-id="-1" aria-label="Previous month">‹</button><b>${month.toLocaleDateString("en-IN",{month:"long",year:"numeric"})}</b><button class="ghost" data-act="month" data-id="1" aria-label="Next month">›</button></div>
+ <div class="cal">${["Su","Mo","Tu","We","Th","Fr","Sa"].map(d=>`<b>${d}</b>`).join("")}${cells}</div>
+ <h2>${nice(day)}</h2><a class="btn" href="#/task/new/${day}">＋ Add task, exam or assignment</a>${on(day).map(taskRow).join("")||empty("Nothing on this day.")}`},
+
+search(){return `<h1>Search</h1><input id="search" type="search" placeholder="Notes, subjects, classes, units, chapters, tasks" value="${esc(query)}" aria-label="Search"><div id="results" style="display:flex;flex-direction:column;gap:12px">${results()}</div>`},
+
+profile(){
+ const p=S.profile;
+ return `<h1>Profile</h1><form class="card two" data-form="profile">${[["name","Name"],["email","Email"],["institution","School / College"],["course","Course"],["klass","Class"],["semester","Semester"],["year","Academic year"]].map(([k,l])=>field(k,l,p[k],k==="email"?"type=email":k==="name"?"required":"")).join("")}<button>Save profile</button></form>
+ <h2>Settings</h2><div class="row"><button class="ghost" data-act="theme">${S.theme==="dark"?"☀️ Light mode":"🌙 Dark mode"}</button><button class="ghost" data-act="notify">🔔 Allow reminders</button></div>
+ <h2>Backup</h2><div class="card"><p>Your data stays only in this browser. Download a backup regularly.</p><div class="row"><button data-act="backup">Download backup</button><label class="btn ghost">Restore backup<input type="file" id="restore" accept=".json" hidden></label></div></div>
+ ${item("#/premium","⭐","PadhaiSetu Premium","Planned plans")}${item("#/about","ℹ️","About","Developer and privacy")}`},
+
+premium(){
+ const plan=(n,p,list)=>`<div class="card"><h2>${n}</h2><span class="num">${p}</span><ul>${list.map(x=>`<li>${x}</li>`).join("")}</ul></div>`;
+ return `<div class="hero"><h1>Upgrade to PadhaiSetu Premium</h1><p>Coming soon</p></div><div class="card"><b>Payments are not active.</b> Nothing is charged, and every feature in this version is free. Prices and benefits below are proposals.</div>
+ <div class="two">${plan("Free","₹0",["Basic notes and subjects","School and college","Basic tasks and tracking"])}${plan("Monthly","₹99 / month",["Higher limits","Cloud backup","Premium themes","Advanced tracking"])}${plan("Yearly","₹799 / year",["Everything in Monthly","Priority support"])}</div>`},
+
+about(){return `<h1>About</h1><div class="card"><h2>PadhaiSetu • पढ़ाईसेतु</h2><p>Your Complete Learning Companion</p><p><b>Founder / Creator:</b> Created and designed by Sandeep Sharma</p></div><div class="card"><h2>Privacy</h2><p>This version has no account and sends nothing to a server. Notes, tasks and profile stay in this browser. Clearing browser data erases them.</p></div>`}
+};
+function results(){
+ const q=query.trim().toLowerCase(); if(!q)return empty("Type to search.");
+ const has=(...v)=>v.join(" ").toLowerCase().includes(q);
+ return [...S.classes.filter(c=>has(c.name,c.course)).map(c=>item("#/class/"+c.id,"🎓",c.name,"Class")),
+  ...S.subjects.filter(s=>has(s.name,s.desc)).map(s=>item("#/subject/"+s.id,s.icon,s.name,find("classes",s.classId).name,s.colour)),
+  ...S.notes.filter(n=>has(n.title,n.unit,n.chapter,textOf(n.html))).map(noteItem),
+  ...S.tasks.filter(t=>has(t.title,t.desc,t.category)).map(taskRow)].join("")||empty("No matches found.");
+}
+
+/* ---------- routing and actions ---------- */
+const route=()=>(location.hash.slice(2)||"home").split("/");
+function render(){
+ if(!loaded)return;
+ const [name,a,b]=route();
+ document.documentElement.dataset.theme=S.theme;
+ $("#app").innerHTML=(Object.hasOwn(views,name)?views[name](a,b):null)??(empty("This page was not found.")+`<a class="btn" href="#/home">Go home</a>`);
+ document.querySelectorAll("nav a").forEach(l=>l.classList.toggle("on",l.hash==="#/"+name));
+}
+const go=h=>{if(location.hash===h)render();else location.hash=h};
+addEventListener("hashchange",()=>{filter="All";if(route()[0]!=="addnote")pending=null;render();scrollTo(0,0)});
+const current=()=>route()[0]==="note"?find("notes",route()[1]):null;
+function touch(n){n.updated=new Date().toISOString();save()}
+function newNote(subjectId,title="",html=""){const now=new Date().toISOString(),n={id:uid(),subjectId,title,html,unit:"",chapter:"",status:"not_started",pin:false,fav:false,files:[],created:now,updated:now};S.notes.push(n);save();go("#/note/"+n.id)}
+function removeNotes(test){S.notes=S.notes.filter(n=>!test(n))}
+
+const actions={
+ async delClass(id){if(!await ask("Delete this class with all its subjects and notes?"))return;const subs=S.subjects.filter(s=>s.classId===id).map(s=>s.id);removeNotes(n=>subs.includes(n.subjectId));S.subjects=S.subjects.filter(s=>s.classId!==id);S.classes=S.classes.filter(c=>c.id!==id);save();go("#/classes")},
+ async delSubject(id){if(!await ask("Delete this subject and all its notes?"))return;const c=find("subjects",id).classId;removeNotes(n=>n.subjectId===id);S.subjects=S.subjects.filter(s=>s.id!==id);save();go("#/class/"+c)},
+ async delNote(){const n=current();if(!await ask("Delete this note permanently?"))return;removeNotes(x=>x===n);save();go("#/subject/"+n.subjectId)},
+ async delFile(id){const n=current();if(!await ask("Remove this attachment?"))return;n.files=n.files.filter(f=>f.id!==id);touch(n);render()},
+ async delTask(id){if(!await ask("Delete this task?"))return;S.tasks=S.tasks.filter(t=>t.id!==id);save();go("#/todo")},
+ newNote:id=>newNote(id),
+ toggle(id){const t=find("tasks",id);t.done=!t.done;save();if(route()[0]==="search")$("#results").innerHTML=results();else render()},
+ filter(id){filter=id;render()},
+ day(id){day=id;render()},
+ month(step){month=new Date(month.getFullYear(),month.getMonth()+Number(step),1);day=iso(month);render()},
+ pin(){const n=current();n.pin=!n.pin;touch(n);render()},
+ fav(){const n=current();n.fav=!n.fav;touch(n);render()},
+ print(){print()},
+ export(){const n=current();download((n.title||"note").replace(/[^\p{L}\p{N}\p{M} _-]/gu,"")+".html",`<!doctype html><meta charset="utf-8"><title>${esc(n.title)}</title><h1>${esc(n.title)}</h1>${safeHTML(n.html)}`,"text/html")},
+ fmt(_,el){
+  const ed=$("#editor");ed.focus();const cmd=el.dataset.cmd;
+  if(cmd==="check"){
+   const find_=()=>{let x=getSelection().anchorNode;while(x&&x!==ed){if(x.nodeName==="UL")return x;x=x.parentNode}};
+   if(!find_())document.execCommand("insertUnorderedList");
+   find_()?.classList.toggle("check");
+  }else document.execCommand(cmd,false,el.dataset.arg||null);
+  const n=current();n.html=ed.innerHTML;touch(n)},
+ theme(){S.theme=S.theme==="dark"?"light":"dark";save();render()},
+ async notify(){if(!("Notification" in window))return toast("This browser does not support notifications. Reminders will show inside the page.");const r=await Notification.requestPermission();toast(r==="granted"?"Reminders allowed.":"Not allowed. Reminders will show inside the page.")},
+ backup(){download("padhaisetu-backup-"+today()+".json",JSON.stringify(S),"application/json")}
+};
+document.addEventListener("click",e=>{
+ const li=e.target.closest("#editor ul.check li");
+ if(li&&e.clientX-li.getBoundingClientRect().left<28){li.dataset.done=li.dataset.done==="1"?"0":"1";const n=current();n.html=$("#editor").innerHTML;return touch(n)}
+ const el=e.target.closest("[data-act]");if(el)actions[el.dataset.act](el.dataset.id,el);
+});
+document.addEventListener("mousedown",e=>{if(e.target.closest('[data-act="fmt"]'))e.preventDefault()});
+document.addEventListener("input",e=>{
+ const t=e.target,n=current();
+ if(t.id==="search"){query=t.value;$("#results").innerHTML=results()}
+ else if(n&&t.id==="editor"){n.html=t.innerHTML;touch(n)}
+ else if(n&&t.dataset.note){n[t.dataset.note]=t.value;touch(n)}
+});
+document.addEventListener("paste",e=>{if(e.target.closest?.("#editor")){e.preventDefault();document.execCommand("insertText",false,e.clipboardData.getData("text/plain"))}});
+
+const readURL=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=()=>no(r.error);r.readAsDataURL(f)});
+async function shrink(file){const img=await createImageBitmap(file),k=Math.min(1,1200/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=img.width*k;c.height=img.height*k;const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.82)}
+document.addEventListener("change",async e=>{
+ const t=e.target,file=t.files?.[0];if(!file)return;
+ try{
+  const n=current();
+  if(t.id==="image"){const src=await shrink(file),ed=$("#editor"),img=new Image();img.src=src;ed.append(img,document.createElement("p"));n.html=ed.innerHTML;touch(n)}
+  else if(t.id==="attach"){
+   if(!/^(application\/pdf|image\/(png|jpeg|gif|webp))$/.test(file.type))return toast("Only PDF and image files can be attached.");
+   if(file.size>5*1024*1024)return toast("Please choose a file smaller than 5 MB.");
+   n.files.push({id:uid(),name:file.name,data:await readURL(file)});touch(n);render()}
+  else if(t.id==="importNote"){
+   if(file.size>2*1024*1024)return toast("Please choose a file smaller than 2 MB.");
+   if(!S.subjects.length)return toast("First add a subject inside a class.");
+   const raw=await file.text();
+   pending={title:file.name.replace(/\.\w+$/,""),html:/\.html?$/i.test(file.name)?safeHTML(raw):raw.split(/\r?\n/).map(l=>`<p>${esc(l)||"<br>"}</p>`).join("")};go("#/addnote")}
+  else if(t.id==="restore"){
+   const data=clean(JSON.parse(await file.text()));
+   if(!await ask("Replace everything here with this backup?"))return;
+   S=data;save();render();toast("Backup restored.")}
+ }catch(err){console.error(err);toast("That file could not be read. Nothing was changed.")}
+ finally{t.value=""}
+});
+let pending=null;
+document.addEventListener("submit",e=>{
+ const form=e.target.closest("[data-form]");if(!form)return;e.preventDefault();
+ const v=Object.fromEntries([...new FormData(form)].map(([k,x])=>[k,x.trim()])),kind=form.dataset.form,id=form.dataset.id;
+ if(("name" in v&&!v.name)||("title" in v&&!v.title))return toast("Please fill in the name or title.");
+ const upsert=(list,data)=>{if(id){Object.assign(find(list,id),data);return id}const x={id:uid(),...data};S[list].push(x);return x.id};
+ if(kind==="class"){const key=upsert("classes",v);save();go("#/class/"+key)}
+ if(kind==="subject"){const classId=form.dataset.class;
+  if(S.subjects.some(s=>s.classId===classId&&s.id!==id&&s.name.toLowerCase()===v.name.toLowerCase()))return toast("This subject is already in this class.");
+  const key=upsert("subjects",{...v,classId});save();go("#/subject/"+key)}
+ if(kind==="task"){const old=id&&find("tasks",id);upsert("tasks",{...v,done:old?old.done:false,reminded:old?old.remind===v.remind&&old.reminded:false});save();go("#/todo")}
+ if(kind==="profile"){S.profile=v;save();toast("Profile saved.")}
+ if(kind==="addnote"){const p=pending;pending=null;newNote(v.subject,p?.title,p?.html)}
+});
+function remind(){
+ const now=new Date(),stamp=iso(now)+"T"+now.toTimeString().slice(0,5);
+ for(const t of S.tasks)if(!t.done&&!t.reminded&&t.remind&&t.remind<=stamp){
+  t.reminded=true;save();toast("⏰ Reminder: "+t.title,10000);
+  try{if(window.Notification?.permission==="granted")new Notification("PadhaiSetu reminder",{body:t.title})}catch(e){console.warn(e)}
+ }
+}
+(async()=>{
+ const wait=new Promise(ok=>setTimeout(ok,2000));
+ await openStore();loaded=true;render();await wait;
+ $("#splash").style.opacity=0;setTimeout(()=>$("#splash").hidden=true,400);
+ remind();setInterval(remind,20000);
+})();
+</script>
+</body>
+</html>
